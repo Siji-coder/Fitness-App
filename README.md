@@ -2,8 +2,8 @@
 
 A personalised daily home workout and Indian meal planner that runs in your browser. Enter your body details, goal and health conditions, and it builds a 15-day workout cycle and a daily meal plan made for you. No sign-up, no app install, and your data stays on your own phone.
 
-**Live app:** [https://YOUR-USERNAME.github.io/daily-fit
-](https://siji-coder.github.io/Fitness-App/)
+**Live app:** https://YOUR-USERNAME.github.io/daily-fit
+
 ## Features
 
 - **Personalised plan:** set your age, height, weight, activity level, goal, fitness level, time per day, diet and equipment.
@@ -11,7 +11,8 @@ A personalised daily home workout and Indian meal planner that runs in your brow
 - **15-day workout cycle:** lower body, upper body, full body, walking and rest days that repeat every 15 days, with more rounds in the second week.
 - **Health-aware exercise choices:** moves are swapped automatically for diastasis recti and postpartum recovery, knee pain, lower back pain, high blood pressure, pregnancy, breastfeeding and age 60+.
 - **Beginner-friendly demos:** each exercise has an animated figure showing the movement, simple form cues and a link to a video.
-- **Indian meal plans:** Kerala, North Indian or simple everyday menus for vegetarian, egg or non-vegetarian diets. Portions of rice, chapati and idli scale to your calorie target.
+- **Meal plans with options:** South Indian, North Indian or simple everyday menus for vegetarian, egg or non-vegetarian diets. Every meal shows a suggestion with exact quantities (for example "2 idli + 1 bowl sambar + 1 boiled egg"), its calories and protein, and several other options to choose from. Portions scale to your calorie target.
+- **Food log:** add what you actually ate from a list of 100+ common foods, or type your own food and its calories. The app totals the calories and protein you've eaten against your daily target.
 - **Prep tonight:** see tomorrow's plan the evening before, with a list of what to soak or prepare.
 - **Travel mode:** a 15-minute hotel-room workout and tips for eating out.
 - **Craving rescue:** healthier sweet and salty swaps, adjusted for diabetes and high blood pressure.

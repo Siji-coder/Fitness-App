@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily Fit Plan</title>
-<meta name="claude:search" content="A personal daily fitness and meal planner. You enter age, height, weight, goal, fitness level, health conditions, diet type, cuisine and equipment, and it builds a 15-day repeating home workout cycle with animated stick-figure demos and video links, plus a daily Indian meal plan with portion sizes, calorie and protein targets. Tomorrow's plan and an evening prep list appear the night before, with a travel mode, tick-off checklists, a progress ring and several profiles on one device. It looks like a polished mobile fitness app with a deep green Kerala hills and coconut palm header, a scrolling date strip and a bottom tab bar.">
+<meta name="claude:search" content="A personal daily fitness and meal planner. You enter your body details, goal, health conditions, diet and food style (South Indian, North Indian or simple), and it builds a 15-day home workout cycle with animated exercise demos and a daily meal plan with several options per meal, exact quantities and calories. You can log what you actually ate from a food list or with your own calories, and see calories and protein eaten against your target. It looks like a polished mobile fitness app with a green hills and palm header, a date strip, a meal timeline and a bottom tab bar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, motivating coach; a premium phone fitness app
-   IDEA: a Kerala sunrise over backwater hills; each day is a fresh morning
+   IDEA: a South Indian sunrise over green hills; each day is a fresh morning
    PICTURE: hero scene with hills, palms and sun, holding a big progress ring and the day's title
    COLOUR and TYPE: forest green dominant, turmeric support, coral accent; Sora display + Inter
    LAYOUT: hero, date strip, targets, workout + meals (2 columns on desktop), bottom tab bar on phones */
@@ -159,7 +159,7 @@ button{cursor:pointer}
     <div class="card fsec"><h2><i>3</i>Food</h2>
       <div class="fg">
         <div class="f"><label for="f_diet">Diet</label><select id="f_diet"><option value="veg">Vegetarian</option><option value="egg">Vegetarian + eggs</option><option value="non" selected>Non-vegetarian</option></select></div>
-        <div class="f"><label for="f_cui">Food style</label><select id="f_cui"><option value="kerala">Kerala</option><option value="north">North Indian</option><option value="simple">Simple everyday</option></select></div>
+        <div class="f"><label for="f_cui">Food style</label><select id="f_cui"><option value="kerala">South Indian</option><option value="north">North Indian</option><option value="simple">Simple everyday</option></select></div>
       </div>
     </div>
     <div class="card fsec"><h2><i>4</i>Health</h2>
@@ -219,9 +219,9 @@ details.nt[open] summary::after{transform:rotate(-135deg)}
 .done .fgr{opacity:.55}
 .warn{margin:16px 0 0;font-size:14px;padding:12px 14px;background:light-dark(#fdf1ee,#24130f);border-radius:14px;color:var(--ink)}
 .warn b{color:var(--coral)}
-.tl{position:relative;margin-left:6px}
-.tl::before{content:"";position:absolute;left:56px;top:16px;bottom:16px;width:2px;background:var(--line)}
-.meal{position:relative;display:grid;grid-template-columns:40px 18px minmax(0,1fr) auto;gap:0 10px;align-items:start;padding:10px 0}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:16px;bottom:16px;width:2px;background:var(--line)}
+.meal{position:relative;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:0 10px;align-items:start;padding:10px 0}
 .mt{font-family:Sora,sans-serif;font-weight:700;font-size:13px;color:var(--mute);white-space:nowrap;padding-top:3px;text-align:right}
 .dot{width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--leaf);margin-top:5px;position:relative;z-index:1}
 .done .dot{background:var(--leaf)}
@@ -230,6 +230,46 @@ details.nt[open] summary::after{transform:rotate(-135deg)}
 .mlab{font-size:12px;font-weight:700;color:var(--hi);text-transform:none;letter-spacing:.01em}
 .mtx{font-size:15px;font-weight:500;line-height:1.45;margin-top:2px}
 .meal .chk{margin-top:6px}
+.msum{background:var(--mint);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.mrow1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mrow1 b{font-family:Sora,sans-serif;font-size:26px}
+.mrow1 span{font-size:14px;color:var(--mute);font-weight:600}
+.pp{font-size:13px;font-weight:700;color:var(--hi)}
+.kbar{height:10px;border-radius:6px;background:light-dark(#fff,rgba(255,255,255,.08));overflow:hidden;margin:10px 0 8px}
+.kbar i{display:block;height:100%;background:var(--leaf);border-radius:6px;transition:width .5s}
+.kbar.over i{background:var(--coral)}
+.mhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.tm{font-family:Sora,sans-serif;color:var(--mute);margin-right:4px}
+.kc{font-size:12px;font-weight:700;color:var(--coral);white-space:nowrap}
+.mtx{display:block;cursor:pointer}
+.mnote{font-size:13px;color:var(--mute);margin-top:4px}
+.lnk{border:0;background:none;padding:0;color:var(--hi);font-weight:700;text-decoration:underline;font-size:13px;min-height:24px}
+.more{margin-top:8px}
+.more summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--hi);min-height:32px;display:inline-flex;align-items:center;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";margin-right:6px;font-size:16px}
+.more[open] summary::before{content:"−"}
+.opts{display:grid;gap:6px;margin-top:4px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;width:100%;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:500}
+.opt:hover{border-color:var(--leaf)}
+.opt b{font-size:12px;color:var(--mute);white-space:nowrap}
+.opt em{font-style:normal;font-size:11px;font-weight:700;color:var(--hi);background:var(--mint);padding:1px 6px;border-radius:8px;margin-left:4px}
+.xlog{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.xlog li{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 6px 6px 10px;border-radius:10px;background:light-dark(#fff7e6,#2a2210)}
+.xlog li span{flex:1}
+.xlog li b{font-size:12px;white-space:nowrap}
+.rm{width:32px;height:32px;border-radius:50%;border:0;background:transparent;font-size:18px;color:var(--mute)}
+.addb{margin-top:8px;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px dashed var(--line);background:transparent;font-size:13px;font-weight:700;color:var(--hi)}
+.addf{margin-top:10px;display:grid;gap:8px}
+.addf input{width:100%;min-height:44px;font-size:16px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.addf label{font-size:12px;font-weight:600;color:var(--mute);display:grid;gap:4px}
+.addf small{font-weight:500}
+.addr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.btn.sm{min-height:42px;padding:0 16px;font-size:14px}
+.ferr2{margin:0;color:var(--coral);font-size:13px;font-weight:600}
+.ferr2:empty{display:none}
+.sr2{position:absolute;left:-9999px}
+
 </style>
 <main class="wrap" id="planView" hidden>
   <div class="stats" id="stats"></div>
@@ -240,7 +280,7 @@ details.nt[open] summary::after{transform:rotate(-135deg)}
       <section class="card"><div class="sec"><h2>Workout</h2><span>Tap ▶ for a video</span></div><div id="wo"></div><p class="warn" id="safety"></p></section>
     </div>
     <div>
-      <section class="card"><div class="sec"><h2 id="mealTitle">Meals</h2><span>Tick as you eat</span></div><div class="tl" id="meals"></div><p class="ml" style="margin:12px 0 0" id="mealFoot"></p></section>
+      <section class="card"><div class="sec"><h2 id="mealTitle">Meals</h2><span>Tick what you eat</span></div><div class="msum" id="msum"></div><div class="tl" id="meals"></div><p class="ml" style="margin:12px 0 0" id="mealFoot"></p></section>
     </div>
   </div>
 </main>
@@ -424,38 +464,6 @@ function fig(id){
 const CYCLE=["lowA","upA","walk","lowB","upB","full","rest","lowA","upA","walk","lowB","upB","full","walk","check"];
 const BONUS={thighs:["inner","side","clam"],belly:["bird","mdb"],arms:["dcurl","bcurl","kick"],chest:["bpress","pinc","pwall"]};
 
-const P={
-veg:{b:["a bowl of curd","a glass of milk","a handful of roasted chana","a bowl of sprouts","2 tbsp peanuts","a bowl of curd","a small bowl of paneer bhurji"],l:["dal","paneer curry","chana curry","sambar + curd","moong dal","soya chunk curry","rajma or kadala curry"],d:["paneer bhurji","dal","tofu or paneer stir-fry","moong dal","chana salad","curd","dal"]},
-egg:{b:["1–2 boiled eggs","a 2-egg omelette","1–2 boiled eggs","egg bhurji (2 eggs)","1–2 boiled eggs","a bowl of curd","a 2-egg omelette"],l:["egg curry","dal","paneer curry","egg roast (less oil)","chana curry","egg curry","dal + curd"],d:["egg bhurji","egg curry","dal","2-egg omelette","paneer bhurji","egg curry","dal"]},
-non:{b:["1–2 boiled eggs","a 2-egg omelette","1–2 boiled eggs","egg bhurji (2 eggs)","1–2 boiled eggs","a bowl of curd","a 2-egg omelette"],l:["fish curry (not fried)","chicken curry","egg curry","sardine (mathi) curry","dal + curd","chicken curry","fish curry"],d:["chicken stew","egg curry","grilled fish","chicken curry","egg bhurji","fish curry","dal"]}};
-const C={
-kerala:[
-{b:"{I} idli + sambar + {PB}",l:"{R} matta rice, cabbage thoran, moru + {PL}",d:"{C} chapati + {PD} + cucumber salad",p:["Keep idli batter ready","Soak green gram for sprouts"]},
-{b:"Puttu (half a puttu-maker portion) + kadala curry + {PB}",l:"{R} matta rice, avial + {PL}",d:"{I} oats dosa + tomato chutney + {PD}",p:["Soak kadala overnight"]},
-{b:"{I} appam + vegetable stew + {PB}",l:"{R} matta rice, beans thoran, moru + {PL}",d:"{I} wheat dosa + sambar + {PD}",p:["Make appam batter"]},
-{b:"Ragi puttu + half a nendran banana + {PB}",l:"{R} matta rice, beetroot thoran, sambar + {PL}",d:"{C} chapati + {PD}",p:["Get ragi puttu flour ready"]},
-{b:"{I} dosa + sambar + {PB}",l:"{R} matta rice, avial, curd + {PL}",d:"Small bowl of kanji + cherupayar + {PD}",p:["Keep dosa batter ready","Soak cherupayar"]},
-{b:"Vegetable upma + {PB}",l:"{R} matta rice, carrot thoran, moru + {PL}",d:"{I} idiyappam + vegetable stew + {PD}",p:["Chop vegetables for upma"]},
-{b:"{I} idiyappam + kadala curry + {PB}",l:"Treat meal: a small portion of biryani or a sadya{SW}",d:"Vegetable soup + {C} chapati + {PD}",p:["Soak kadala overnight","Plan your weekly treat"]}],
-north:[
-{b:"Vegetable poha + {PB}",l:"{C} roti, mixed veg sabzi, salad + {PL}",d:"{R} jeera or brown rice + {PD} + salad",p:["Chop vegetables for poha"]},
-{b:"2 besan chilla + mint chutney + {PB}",l:"{R} rice, bhindi sabzi + {PL}",d:"{C} roti + palak sabzi + {PD}",p:["Make besan batter"]},
-{b:"2 small methi thepla (little oil) + {PB}",l:"{C} roti, salad + {PL}",d:"Vegetable khichdi + curd + {PD}",p:["Soak rajma or chana overnight"]},
-{b:"Vegetable daliya + {PB}",l:"{R} rice, cucumber raita + {PL}",d:"{C} roti + lauki sabzi + {PD}",p:["Soak chole overnight"]},
-{b:"2 moong dal chilla + green chutney + {PB}",l:"{C} roti, cabbage sabzi + {PL}",d:"{R} rice + kadhi + {PD}",p:["Soak moong dal"]},
-{b:"{I} idli + sambar + {PB}",l:"{C} roti, aloo-gobi (small aloo portion), salad + {PL}",d:"Vegetable daliya khichdi + {PD}",p:["Chop vegetables for tomorrow"]},
-{b:"{C} roti + sabzi + {PB}",l:"Treat meal: a small portion of pulao or biryani{SW}",d:"Vegetable soup + {C} roti + {PD}",p:["Plan your weekly treat"]}],
-simple:[
-{b:"Oats porridge with milk and fruit + {PB}",l:"{R} rice + stir-fried vegetables + {PL}",d:"{C} chapati + {PD} + salad",p:["Soak oats overnight if you like"]},
-{b:"2 slices whole-wheat toast + peanut butter + {PB}",l:"{R} rice + vegetable curry + {PL}",d:"Vegetable soup + {PD} + 1 slice bread",p:["Make soup for tomorrow"]},
-{b:"Vegetable upma or poha + {PB}",l:"{C} chapati + mixed vegetables + {PL}",d:"{R} rice + {PD} + salad",p:["Chop vegetables"]},
-{b:"{I} idli or dosa + chutney + {PB}",l:"{R} rice + salad + {PL}",d:"{C} chapati + vegetable curry + {PD}",p:["Keep batter ready"]},
-{b:"Overnight oats with curd and fruit + {PB}",l:"{C} chapati + vegetables + {PL}",d:"Vegetable khichdi + {PD}",p:["Make overnight oats"]},
-{b:"2 whole-wheat sandwiches with vegetables + {PB}",l:"{R} rice + vegetable curry + {PL}",d:"{C} chapati + {PD} + salad",p:["Boil eggs or prep paneer"]},
-{b:"Oats or ragi porridge + {PB}",l:"Treat meal: your favourite dish in a normal portion{SW}",d:"Vegetable soup + {C} chapati + {PD}",p:["Plan your weekly treat"]}]};
-const FRUIT=["1 guava","tender coconut water","1 bowl papaya","1 orange","1 apple","1 pear","1 seasonal fruit"];
-const EVE=["Tea + sprouts","Black coffee + roasted chana","Tea + roasted makhana","Buttermilk + a handful of peanuts","Tea + sprouts","Coffee + roasted chana","Buttermilk"];
-const POR={R:["1 cup","1¼ cups","1½ cups"],C:["2","3","3–4"],I:["2","3","4"]};
 
 let profs=[];try{profs=JSON.parse(get("profiles")||"[]");if(!Array.isArray(profs))profs=[]}catch(e){profs=[]}
 let act=get("active");
@@ -513,15 +521,96 @@ function plan(p,d){
   blocks.forEach(b=>b.x=b.x.map(id=>({id,n:L[id].n,r:reps(id),c:L[id].c})));
   return{c,mi,title:has("preg")?"Gentle day":t.t,blocks,N};
 }
+// food database: n name, u unit ("" for counted items), k kcal per unit, p protein g per unit
+const F={
+water:{n:"warm water",u:"glass",k:0,p:0},almond:{n:"soaked almonds",u:"",k:7,p:.25},chia:{n:"soaked chia seeds",u:"tsp",k:20,p:.7},
+idli:{n:"idli",u:"",k:60,p:2},dosa:{n:"plain dosa",u:"",k:130,p:3},sambar:{n:"sambar",u:"bowl",k:110,p:5},chutney:{n:"coconut chutney",u:"tbsp",k:35,p:.5},
+puttu:{n:"puttu",u:"cup",k:200,p:4},ragiputtu:{n:"ragi puttu",u:"cup",k:190,p:5},kadala:{n:"kadala curry",u:"bowl",k:180,p:9},
+appam:{n:"appam",u:"",k:100,p:2},stew:{n:"vegetable stew",u:"bowl",k:120,p:2},idiyappam:{n:"idiyappam",u:"",k:70,p:1.5},
+upma:{n:"vegetable upma",u:"cup",k:220,p:5},oatsdosa:{n:"oats dosa",u:"",k:110,p:4},wheatdosa:{n:"wheat dosa",u:"",k:120,p:4},
+egg:{n:"boiled egg",u:"",k:75,p:6},omelette:{n:"2-egg omelette",u:"",k:190,p:12},eggbhurji:{n:"egg bhurji (2 eggs)",u:"bowl",k:200,p:13},eggcurry:{n:"egg curry (2 eggs)",u:"bowl",k:220,p:13},
+banana_half:{n:"nendran banana",u:"half",k:110,p:1},
+matta:{n:"cooked matta rice",u:"cup",k:210,p:4.5},rice:{n:"cooked rice",u:"cup",k:205,p:4},
+thoran:{n:"vegetable thoran",u:"bowl",k:90,p:2},avial:{n:"avial",u:"bowl",k:130,p:3},moru:{n:"buttermilk",u:"glass",k:40,p:2},curd:{n:"curd",u:"bowl",k:90,p:4},
+fishcurry:{n:"fish curry (2 pieces)",u:"bowl",k:200,p:20},chickencurry:{n:"chicken curry",u:"bowl",k:250,p:22},mathi:{n:"sardine (mathi) curry",u:"bowl",k:200,p:18},
+chickenstew:{n:"chicken stew",u:"bowl",k:230,p:20},grilledfish:{n:"grilled fish",u:"piece",k:150,p:22},
+cherupayar:{n:"green gram curry",u:"bowl",k:170,p:10},dal:{n:"dal",u:"bowl",k:150,p:8},paneercurry:{n:"paneer curry",u:"bowl",k:280,p:12},paneerbhurji:{n:"paneer bhurji",u:"bowl",k:230,p:13},
+soya:{n:"soya chunk curry",u:"bowl",k:180,p:16},chapati:{n:"chapati",u:"",k:100,p:3},kanji:{n:"rice kanji",u:"bowl",k:150,p:3},pappadam:{n:"roasted pappadam",u:"",k:35,p:2},
+salad:{n:"salad",u:"bowl",k:30,p:1},soup:{n:"vegetable soup",u:"bowl",k:80,p:3},
+poha:{n:"vegetable poha",u:"cup",k:180,p:4},besan:{n:"besan chilla",u:"",k:120,p:6},moong:{n:"moong dal chilla",u:"",k:110,p:7},thepla:{n:"methi thepla",u:"",k:110,p:3},
+daliya:{n:"vegetable daliya",u:"cup",k:180,p:6},khichdi:{n:"vegetable khichdi",u:"cup",k:200,p:7},paratha:{n:"plain paratha",u:"",k:180,p:4},
+rajma:{n:"rajma",u:"bowl",k:180,p:9},chole:{n:"chole",u:"bowl",k:200,p:9},sabzi:{n:"mixed veg sabzi",u:"bowl",k:120,p:3},palak:{n:"palak sabzi",u:"bowl",k:100,p:4},
+lauki:{n:"lauki sabzi",u:"bowl",k:80,p:2},kadhi:{n:"kadhi",u:"bowl",k:150,p:5},raita:{n:"raita",u:"bowl",k:80,p:4},
+oats:{n:"oats porridge with milk",u:"bowl",k:220,p:9},overnight:{n:"overnight oats with curd and fruit",u:"bowl",k:250,p:10},
+toast:{n:"whole-wheat toast",u:"slice",k:80,p:3},pb:{n:"peanut butter",u:"tbsp",k:95,p:4},milk:{n:"milk",u:"glass",k:120,p:6},sandwich:{n:"veg sandwich (whole wheat)",u:"",k:200,p:7},
+guava:{n:"guava",u:"",k:70,p:2.5},papaya:{n:"papaya",u:"bowl",k:60,p:1},orange:{n:"orange",u:"",k:60,p:1},apple:{n:"apple",u:"",k:95,p:.5},banana:{n:"banana",u:"",k:105,p:1},
+tender:{n:"tender coconut water",u:"",k:45,p:.5},tea:{n:"tea with milk, less sugar",u:"cup",k:60,p:2},bcoffee:{n:"black coffee",u:"cup",k:5,p:0},coffee:{n:"coffee with milk",u:"cup",k:60,p:2},
+sprouts:{n:"sprouts",u:"bowl",k:100,p:7},chana:{n:"roasted chana",u:"handful",k:110,p:6},peanuts:{n:"roasted peanuts",u:"handful",k:170,p:7},makhana:{n:"roasted makhana",u:"cup",k:100,p:3},
+biryani:{n:"chicken biryani",u:"plate",k:550,p:25},vbiryani:{n:"veg biryani",u:"plate",k:420,p:9},pulao:{n:"veg pulao",u:"cup",k:250,p:5},payasam:{n:"payasam",u:"small cup",k:200,p:4},
+// extra foods for logging
+parotta:{n:"parotta",u:"",k:260,p:5},beeffry:{n:"beef fry",u:"bowl",k:300,p:25},fishfry:{n:"fried fish",u:"piece",k:250,p:20},chickenfry:{n:"chicken fry",u:"bowl",k:350,p:25},
+pazhampori:{n:"pazham pori",u:"",k:180,p:2},vada:{n:"medu vada",u:"",k:130,p:4},samosa:{n:"samosa",u:"",k:260,p:4},puri:{n:"puri",u:"",k:100,p:2},
+chips:{n:"banana chips",u:"handful",k:160,p:1},biscuit:{n:"biscuit",u:"",k:45,p:.5},cake:{n:"cake",u:"slice",k:300,p:4},laddu:{n:"laddu",u:"",k:180,p:3},
+dates:{n:"dates",u:"",k:23,p:.2},darkchoc:{n:"dark chocolate",u:"square",k:55,p:.7},juice:{n:"fruit juice",u:"glass",k:120,p:1},soda:{n:"soft drink",u:"glass",k:100,p:0},
+bread:{n:"white bread",u:"slice",k:75,p:2.5},proteinbar:{n:"protein bar",u:"",k:200,p:10},paneer:{n:"paneer",u:"100 g",k:265,p:18},chickenbreast:{n:"grilled chicken",u:"100 g",k:165,p:31},
+pizza:{n:"pizza",u:"slice",k:285,p:12},burger:{n:"burger",u:"",k:350,p:15},noodles:{n:"noodles",u:"plate",k:400,p:10},friedrice:{n:"fried rice",u:"plate",k:450,p:10},
+sadya:{n:"sadya (rice and sides)",u:"plate",k:700,p:15},meals:{n:"meals (rice, curries, sides)",u:"plate",k:650,p:15}
+};
+// portion tiers: index 0 small, 1 medium, 2 large
+const Q={I:[2,3,4],D:[1,2,2],A:[2,3,3],R:[1,1.25,1.5],C:[2,3,3],P:[1,1,1.5],U:[1,1,1.5]};
+const POR={R:["1 cup","1¼ cups","1½ cups"],C:["2","3","3"],I:["2","3","4"]};
+// options: i items [food, qty or tier token], d lowest diet (v veg, e egg, n non-veg), pr prep note, t treat, nd hide for diabetes
+const O={
+kerala:{
+bf:[{i:[["idli","I"],["sambar",1],["egg",1]],d:"e",pr:"Keep idli batter ready"},{i:[["dosa","D"],["sambar",1],["chutney",2]],d:"v",pr:"Keep dosa batter ready"},{i:[["puttu","P"],["kadala",1]],d:"v",pr:"Soak kadala overnight"},{i:[["appam","A"],["eggcurry",1]],d:"e",pr:"Make appam batter"},{i:[["ragiputtu","P"],["banana_half",1],["egg",1]],d:"e"},{i:[["idli","I"],["sambar",1],["chutney",2]],d:"v",pr:"Keep idli batter ready"},{i:[["appam","A"],["stew",1]],d:"v",pr:"Make appam batter"},{i:[["upma","U"],["egg",1]],d:"e",pr:"Chop vegetables for upma"},{i:[["idiyappam","A"],["kadala",1]],d:"v",pr:"Soak kadala overnight"},{i:[["oatsdosa","D"],["chutney",2],["curd",1]],d:"v"},{i:[["upma","U"],["curd",1]],d:"v",pr:"Chop vegetables for upma"}],
+lunch:[{i:[["matta","R"],["fishcurry",1],["thoran",1],["moru",1]],d:"n",pr:"Clean and marinate fish"},{i:[["matta","R"],["sambar",1],["thoran",1],["curd",1]],d:"v"},{i:[["matta","R"],["chickencurry",1],["avial",1],["moru",1]],d:"n",pr:"Marinate chicken"},{i:[["matta","R"],["eggcurry",1],["thoran",1],["moru",1]],d:"e"},{i:[["matta","R"],["cherupayar",1],["avial",1],["moru",1]],d:"v",pr:"Soak green gram (cherupayar)"},{i:[["matta","R"],["mathi",1],["thoran",1]],d:"n",pr:"Clean sardines (mathi)"},{i:[["matta","R"],["paneercurry",1],["thoran",1]],d:"v"},{i:[["chapati","C"],["dal",1],["thoran",1]],d:"v"},{i:[["matta","R"],["soya",1],["thoran",1],["moru",1]],d:"v",pr:"Soak soya chunks"},
+{i:[["biryani",1],["salad",1],["payasam",1]],d:"n",t:1},{i:[["vbiryani",1],["raita",1],["payasam",1]],d:"v",t:1}],
+din:[{i:[["chapati","C"],["chickenstew",1],["salad",1]],d:"n"},{i:[["chapati","C"],["paneerbhurji",1],["salad",1]],d:"v"},{i:[["wheatdosa","D"],["sambar",1],["omelette",1]],d:"e"},{i:[["kanji",1],["cherupayar",1],["pappadam",1]],d:"v",pr:"Soak green gram (cherupayar)"},{i:[["idiyappam","A"],["stew",1],["egg",1]],d:"e"},{i:[["chapati","C"],["eggcurry",1],["salad",1]],d:"e"},{i:[["oatsdosa","D"],["sambar",1]],d:"v"},{i:[["chapati","C"],["grilledfish",1],["salad",1]],d:"n"},{i:[["soup",1],["chapati",1],["paneerbhurji",1]],d:"v"}]},
+north:{
+bf:[{i:[["poha","U"],["curd",1]],d:"v",pr:"Chop vegetables for poha"},{i:[["besan",2],["curd",1]],d:"v",pr:"Make besan batter"},{i:[["poha","U"],["egg",1]],d:"e"},{i:[["moong",2],["curd",1]],d:"v",pr:"Soak moong dal"},{i:[["thepla",2],["curd",1]],d:"v"},{i:[["daliya","U"],["egg",1]],d:"e"},{i:[["omelette",1],["toast",2]],d:"e"},{i:[["paratha",1],["curd",1]],d:"v"},{i:[["idli","I"],["sambar",1]],d:"v"}],
+lunch:[{i:[["chapati","C"],["dal",1],["sabzi",1],["salad",1]],d:"v"},{i:[["rice","R"],["rajma",1],["salad",1]],d:"v",pr:"Soak rajma overnight"},{i:[["chapati","C"],["chickencurry",1],["salad",1]],d:"n",pr:"Marinate chicken"},{i:[["rice","R"],["chole",1],["raita",1]],d:"v",pr:"Soak chole overnight"},{i:[["chapati","C"],["paneercurry",1],["salad",1]],d:"v"},{i:[["rice","R"],["eggcurry",1],["sabzi",1]],d:"e"},{i:[["chapati","C"],["fishcurry",1],["salad",1]],d:"n"},
+{i:[["biryani",1],["raita",1]],d:"n",t:1},{i:[["pulao",1],["raita",1],["paneercurry",1]],d:"v",t:1}],
+din:[{i:[["khichdi","U"],["curd",1]],d:"v"},{i:[["chapati","C"],["palak",1],["paneerbhurji",1]],d:"v"},{i:[["chapati","C"],["dal",1],["lauki",1]],d:"v"},{i:[["rice","R"],["kadhi",1],["sabzi",1]],d:"v"},{i:[["chapati","C"],["eggbhurji",1],["salad",1]],d:"e"},{i:[["chapati","C"],["chickencurry",1],["salad",1]],d:"n"},{i:[["soup",1],["chapati",1],["paneerbhurji",1]],d:"v"}]},
+simple:{
+bf:[{i:[["oats",1],["egg",1]],d:"e"},{i:[["toast",2],["pb",1],["milk",1]],d:"v"},{i:[["overnight",1]],d:"v",pr:"Make overnight oats"},{i:[["toast",2],["omelette",1]],d:"e"},{i:[["sandwich",2]],d:"v"},{i:[["upma","U"],["curd",1]],d:"v"},{i:[["oats",1],["peanuts",1]],d:"v"}],
+lunch:[{i:[["rice","R"],["dal",1],["sabzi",1],["salad",1]],d:"v"},{i:[["rice","R"],["chickencurry",1],["sabzi",1]],d:"n"},{i:[["chapati","C"],["paneercurry",1],["salad",1]],d:"v"},{i:[["rice","R"],["eggcurry",1],["salad",1]],d:"e"},{i:[["rice","R"],["fishcurry",1],["sabzi",1]],d:"n"},
+{i:[["biryani",1],["salad",1]],d:"n",t:1},{i:[["pulao",1],["raita",1]],d:"v",t:1}],
+din:[{i:[["chapati","C"],["dal",1],["sabzi",1]],d:"v"},{i:[["soup",1],["toast",1],["omelette",1]],d:"e"},{i:[["khichdi","U"],["curd",1]],d:"v"},{i:[["chapati","C"],["grilledfish",1],["salad",1]],d:"n"},{i:[["chapati","C"],["paneerbhurji",1],["salad",1]],d:"v"}]},
+travel:{
+bf:[{i:[["idli","I"],["sambar",1],["egg",2]],d:"e"},{i:[["dosa","D"],["sambar",1]],d:"v"},{i:[["omelette",1],["toast",2],["papaya",1]],d:"e"},{i:[["upma","U"],["curd",1],["papaya",1]],d:"v"}],
+lunch:[{i:[["rice","R"],["dal",1],["sabzi",1],["chickencurry",1]],d:"n"},{i:[["chapati","C"],["dal",1],["paneercurry",1]],d:"v"},{i:[["rice","R"],["sambar",1],["eggcurry",1]],d:"e"}],
+din:[{i:[["chickenbreast",1.5],["salad",1],["chapati",1]],d:"n"},{i:[["chapati","C"],["dal",1],["sabzi",1]],d:"v"},{i:[["paneer",1],["salad",1],["chapati",1]],d:"v"}]}
+};
+const SN={
+early:[{i:[["water",1],["almond",6]],d:"v",pr:"Soak 6 almonds"},{i:[["water",1],["chia",1]],d:"v",pr:"Soak 1 tsp chia seeds"}],
+mid:[{i:[["guava",1]],d:"v"},{i:[["papaya",1]],d:"v"},{i:[["orange",1]],d:"v"},{i:[["apple",1]],d:"v"},{i:[["tender",1]],d:"v",nd:1},{i:[["moru",1]],d:"v"},{i:[["banana",1]],d:"v",nd:1}],
+eve:[{i:[["tea",1],["sprouts",1]],d:"v",pr:"Soak green gram for sprouts"},{i:[["bcoffee",1],["chana",1]],d:"v"},{i:[["tea",1],["makhana",1]],d:"v"},{i:[["moru",1],["peanuts",1]],d:"v"},{i:[["coffee",1],["chana",1]],d:"v"}]
+};
+const SLOTS=[["early","6:30","Early morning"],["bf","8:30","Breakfast"],["mid","11:00","Mid-morning"],["lunch","1:30","Lunch"],["eve","4:30","Evening"],["din","7:45","Dinner"]];
+const RANK={v:0,veg:0,e:1,egg:1,n:2,non:2};
+const frac=q=>{const w=Math.floor(q),r=q-w,f=r===.25?"¼":r===.5?"½":r===.75?"¾":"";return (w?String(w):"")+f||"0"};
+const plural=(u,q)=>!u||q<=1||u==="half"||u==="tbsp"||u==="tsp"||/^\d/.test(u)?u:u==="glass"?"glasses":u==="handful"?"handfuls":u==="small cup"?"small cups":u+"s";
+const fmt=(k,q)=>{const f=F[k];if(!f)return "";const u=plural(f.u,q);return f.u==="half"?"half a "+f.n:frac(q)+" "+(u?u+" ":"")+f.n};
+function resolve(o,tier){return o.i.map(([k,q])=>[k,typeof q==="string"?Q[q][tier]:q])}
+function optInfo(o,tier){const it=resolve(o,tier);let k=0,pr=0;it.forEach(([f,q])=>{k+=F[f].k*q;pr+=F[f].p*q});const t=it.map(([f,q])=>fmt(f,q)).join(" + ");return{t:t.charAt(0).toUpperCase()+t.slice(1),k:Math.round(k),p:Math.round(pr)}}
+function slotOpts(p,key){
+  const has=x=>p.hc.includes(x),dr=RANK[p.diet];
+  let list=(SN[key]||(travel?O.travel:O[p.cui])[key]).filter(o=>RANK[o.d]<=dr&&!(o.nd&&has("dia")));
+  return list.map(o=>has("dia")&&o.t?{...o,i:o.i.filter(x=>x[0]!=="payasam")}:o);
+}
 function meals(p,d,pl){
-  const has=k=>p.hc.includes(k),tier=pl.N.tier,mi=pl.mi,pr=P[p.diet];
-  const day=C[p.cui][mi];
-  const fill=s=>s.replace("{R}",POR.R[tier]+" rice".replace(" rice","")).replace(/\{C\}/g,POR.C[tier]).replace(/\{I\}/g,POR.I[tier]).replace("{PB}",pr.b[mi]).replace("{PL}",pr.l[mi]).replace("{PD}",pr.d[mi]).replace("{SW}",has("dia")?" (skip the sweet, or take 2–3 spoons)":" + a small sweet");
-  const R=s=>s.replace(/(\d[^ ,]* (?:cups?|cup)) (matta rice|rice|jeera)/,"$1 $2");
-  let fruit=FRUIT[mi];if(has("dia")&&fruit.startsWith("tender"))fruit="Buttermilk";if(has("dia"))fruit+=" with a few nuts";
-  let early="Warm water + 6 soaked almonds";if(has("thy"))early="Thyroid tablet first, as your doctor advised. Wait before eating, then almonds";
-  if(travel)return{p:["Pack roasted chana, nuts and a protein bar","Pack a resistance band if you have one","Carry a water bottle"],m:[["7:00","Early","Warm water + the nuts you carried"],["8:30","Hotel breakfast",p.diet==="veg"?"Idli or dosa with sambar, curd and fruit. Skip pastries and juice.":"Eggs, idli or dosa with sambar, and fruit. Skip pastries and juice."],["11:00","Mid-morning","Fruit or a handful of nuts"],["1:30","Lunch","One portion of rice or "+POR.C[tier]+" chapati, dal, vegetables and "+pr.l[mi]+". Ask for less oil."],["4:30","Evening","Tea + roasted chana. Avoid bakery snacks."],["7:45","Dinner",p.diet==="non"?"Grilled or tandoori chicken or fish with salad, or chapati with dal":"Paneer tikka or dal with "+POR.C[tier]+" chapati and salad"]]};
-  return{p:["Soak 6 almonds",...day.p],m:[["6:30","Early",early],["8:30","Breakfast",R(fill(day.b))],["11:00","Mid-morning",fruit],["1:30","Lunch",R(fill(day.l))],["4:30","Evening",EVE[mi]],["7:45","Dinner",R(fill(day.d))]]};
+  const tier=pl.N.tier,n=Math.round((mid(d)-parse(p.start))/864e5),dn=done(p,d),treat=pl.mi===6&&!travel;
+  const m=SLOTS.map(([key,time,label],i)=>{
+    let all=slotOpts(p,key);
+    const reg=all.filter(o=>!o.t),tr=all.filter(o=>o.t);
+    const list=treat&&key==="lunch"&&tr.length?[...tr,...reg]:reg;
+    const sug=((n*(i+3))%list.length+list.length)%list.length;
+    let sel=typeof dn["o"+i]==="number"&&dn["o"+i]<list.length?dn["o"+i]:sug;
+    return{key,time,label,list,sug,sel,opts:list.map(o=>optInfo(o,tier)),pr:list[sel].pr};
+  });
+  const prep=[...new Set(m.map(x=>x.pr).filter(Boolean))];
+  if(travel)prep.unshift("Pack roasted chana, nuts and a protein bar","Carry a water bottle");
+  return{p:prep.length?prep:["Nothing to soak. Just plan your shopping."],m};
 }
 const done=(p,d)=>{try{return JSON.parse(get("done."+p.id+"."+iso(d))||"{}")}catch(e){return{}}};
 
@@ -558,18 +647,52 @@ function render(){
   const row=(id,nm,rp,cue,ex)=>{total++;if(dn[id])got++;const vq=encodeURIComponent(nm.replace(/\s*\(.*\)/,"")+" exercise for beginners");return `<div class="ex${dn[id]?" done":""}">${fig(ex)}<div class="itx"><label for="${id}"><span class="nm">${esc(nm)}</span><br><span class="rp">${esc(rp)}</span><span class="cue">${esc(cue)}</span></label><a class="vid" href="https://www.youtube.com/results?search_query=${vq}" target="_blank" rel="noopener">${play}Watch video</a></div><input type="checkbox" class="chk" id="${id}" ${dn[id]?"checked":""} aria-label="${esc(nm)} done"></div>`};
   $("wo").innerHTML=(pl.note?`<p class="warn" style="margin-top:0">${esc(pl.note)}</p>`:"")+pl.blocks.map((b,bi)=>`<div class="blk"><div class="bh"><h3>${esc(b.n)}</h3>${b.r?`<span>${esc(b.r)}</span>`:""}</div>${b.x.map((x,i)=>row("w"+bi+"_"+i,x.n,x.r,x.c,x.id)).join("")}</div>`).join("");
   $("safety").innerHTML="<b>Stay safe:</b> "+esc("Warm up with 2 minutes of marching on the spot. Breathe out as you push or lift. Stop any move that causes pain"+(has("dr")||has("bf")?" or makes your belly bulge in the middle.":"."));
-  $("meals").innerHTML=ml.m.map((m,i)=>{total++;const id="m"+i;if(dn[id])got++;return `<div class="meal${dn[id]?" done":""}"><div class="mt">${esc(m[0])}</div><div class="dot"></div><label class="mb" for="${id}"><div class="mlab">${esc(m[1])}</div><div class="mtx">${esc(m[2])}</div></label><input type="checkbox" class="chk" id="${id}" ${dn[id]?"checked":""} aria-label="${esc(m[1])} done"></div>`}).join("");
-  $("mealTitle").textContent=travel?"Travel meals":{kerala:"Kerala meal plan",north:"North Indian meal plan",simple:"Meal plan"}[p.cui];
-  $("mealFoot").textContent="Aim for about "+N.pg+" g protein, spread across meals. Fill half your plate with vegetables. Times are a guide.";
+  let eatK=0,eatP=0,planK=0;
+  $("meals").innerHTML=ml.m.map((sl,i)=>{
+    total++;const id="m"+i;if(dn[id])got++;
+    const o=sl.opts[sl.sel];planK+=o.k;if(dn[id]){eatK+=o.k;eatP+=o.p}
+    const ex=Array.isArray(dn["x"+i])?dn["x"+i]:[];
+    const exH=ex.map((e,j)=>{const k=Math.round(e.k*e.q),pp=Math.round((e.p||0)*e.q);eatK+=k;eatP+=pp;return `<li><span>${esc(e.t)}</span><b>${k} kcal</b><button type="button" class="rm" data-rm="${i}:${j}" aria-label="Remove ${esc(e.t)}">×</button></li>`}).join("");
+    const others=sl.opts.map((x,j)=>j===sl.sel?"":`<button type="button" class="opt" data-opt="${i}:${j}"><span>${esc(x.t)}${j===sl.sug?' <em>Suggested</em>':''}</span><b>${x.k} kcal</b></button>`).join("");
+    const thy=sl.key==="early"&&has("thy")?`<div class="mnote">Take your thyroid tablet first, as your doctor advised, and wait before eating.</div>`:"";
+    const mine=sl.sel!==sl.sug?`<div class="mnote">Your choice · <button type="button" class="lnk" data-opt="${i}:${sl.sug}">back to suggestion</button></div>`:"";
+    return `<div class="meal${dn[id]?" done":""}"><div class="dot"></div><div class="mb"><div class="mhead"><span class="mlab"><span class="tm">${esc(sl.time)}</span> ${esc(sl.label)}</span><span class="kc">${o.k} kcal · ${o.p} g protein</span></div>${thy}<label class="mtx" for="${id}">${esc(o.t)}</label>${mine}${sl.opts.length>1?`<details class="more"><summary>${sl.opts.length-1} other option${sl.opts.length>2?"s":""}</summary><div class="opts">${others}</div></details>`:""}${exH?`<ul class="xlog">${exH}</ul>`:""}${addOpen===i?addForm(i):`<button type="button" class="addb" data-add="${i}">+ Add food I ate</button>`}</div><input type="checkbox" class="chk" id="${id}" ${dn[id]?"checked":""} aria-label="Ate ${esc(sl.label)}"></div>`}).join("");
+  const tgt=N.kcal,pc=Math.min(100,eatK/tgt*100),over=eatK>tgt*1.1;
+  $("msum").innerHTML=`<div class="mrow1"><div><b>${eatK.toLocaleString()}</b><span> / ${tgt.toLocaleString()} kcal eaten</span></div><div class="pp">${eatP} / ${N.pg} g protein</div></div><div class="kbar${over?" over":""}"><i style="width:${pc}%"></i></div><div class="ml">${over?"You're over today's target. A walk after dinner helps.":eatK?(tgt-eatK>0?(tgt-eatK).toLocaleString()+" kcal left today. ":"")+"Planned meals add up to "+planK.toLocaleString()+" kcal."+(planK>tgt+100?" Pick lighter options to stay near your target.":""):"Tick a meal when you eat it, or add what you ate. Planned meals add up to "+planK.toLocaleString()+" kcal."+(planK>tgt+100?" Pick lighter options to stay near your target.":"")}</div>`;
+  $("mealTitle").textContent=travel?"Travel meals":{kerala:"South Indian meal plan",north:"North Indian meal plan",simple:"Meal plan"}[p.cui];
+  $("mealFoot").textContent="Calories are estimates for home-style portions with little oil. Fill half your plate with vegetables. Times are a guide.";
   const sw=has("dia")?["A handful of nuts or roasted chana","A small piece of dark chocolate (85%)","Curd with cinnamon, no sugar","Cucumber or guava with nuts"]:["2 dates","A small piece of dark chocolate (70% or more)","Apple or banana with 1 tsp peanut butter","Curd with a little honey"];
   const sl=has("bp")?["Cucumber or carrot with lime and pepper","Roasted makhana with pepper, no salt","Unsalted peanuts","Buttermilk with ginger and curry leaves"]:["Salted buttermilk with curry leaves","Roasted chana or makhana with pepper","Cucumber with lime and a pinch of salt","A handful of roasted peanuts"];
   $("crS").innerHTML=sw.map(x=>"<li>"+esc(x)+"</li>").join("");$("crL").innerHTML=sl.map(x=>"<li>"+esc(x)+"</li>").join("");
   const pct=total?got/total:0;$("pbar").style.strokeDashoffset=String(302*(1-pct));$("ptxt").textContent=Math.round(pct*100)+"%";$("pcount").textContent=got+" of "+total+" done";
   const base=new Date(view);base.setDate(base.getDate()-pl.c);
-  $("cyc").innerHTML=CYCLE.map((k,i)=>{const d=new Date(base);d.setDate(d.getDate()+i);const n=Object.values(done(p,d)).filter(Boolean).length;const isT=+mid(d)===+today;return `<button class="cb${i===pl.c?" cur":""}${isT?" tdy":""}${n>=total&&total?" ok":""}" data-i="${i}" aria-label="Cycle day ${i+1}, ${esc(d.toDateString())}"><span>${esc(d.toLocaleDateString(undefined,{weekday:"short"}))}</span><b>${d.getDate()}</b><i>${esc(T[k].k)}</i></button>`}).join("");
+  $("cyc").innerHTML=CYCLE.map((k,i)=>{const d=new Date(base);d.setDate(d.getDate()+i);const n=Object.entries(done(p,d)).filter(([k,v])=>/^[wm]/.test(k)&&v===true).length;const isT=+mid(d)===+today;return `<button class="cb${i===pl.c?" cur":""}${isT?" tdy":""}${n>=total&&total?" ok":""}" data-i="${i}" aria-label="Cycle day ${i+1}, ${esc(d.toDateString())}"><span>${esc(d.toLocaleDateString(undefined,{weekday:"short"}))}</span><b>${d.getDate()}</b><i>${esc(T[k].k)}</i></button>`}).join("");
   const cc=$("cyc").querySelector(".cur");if(cc){const box=$("cyc");box.scrollLeft=cc.offsetLeft-box.clientWidth/2+cc.clientWidth/2}
 }
 
+let addOpen=-1;
+const DL=Object.entries(F).filter(([k])=>k!=="water").map(([k,f])=>[k,f.n.charAt(0).toUpperCase()+f.n.slice(1)+" ("+(f.u?(/^\d/.test(f.u)?f.u:"1 "+f.u):"1 piece")+", "+f.k+" kcal)"]);
+document.body.insertAdjacentHTML("beforeend",`<datalist id="foodlist">${DL.map(x=>`<option value="${esc(x[1])}"></option>`).join("")}</datalist>`);
+function addForm(i){return `<form class="addf" data-form="${i}" novalidate><label class="sr2" for="fi${i}">Food</label><input class="fi" id="fi${i}" name="food" list="foodlist" placeholder="Search food, e.g. parotta" autocomplete="off"><div class="addr"><label>Quantity<input name="q" type="number" inputmode="decimal" min="0.25" step="0.25" value="1"></label><label>kcal each <small>(only if not in list)</small><input name="k" type="number" inputmode="numeric" min="0" placeholder="e.g. 250"></label></div><p class="ferr2" role="alert"></p><div class="addr"><button class="btn sm" type="submit">Add</button><button class="btn ghost sm" type="button" data-add="-1">Cancel</button></div></form>`}
+function findFood(v){const t=v.trim().toLowerCase();if(!t)return null;const ex=DL.find(x=>x[1].toLowerCase()===t);if(ex)return ex[0];const nm=Object.keys(F).find(k=>F[k].n.toLowerCase()===t);if(nm)return nm;const inc=Object.keys(F).filter(k=>k!=="water"&&F[k].n.toLowerCase().includes(t));return inc.length===1?inc[0]:null}
+const saveDn=(p,d,dn)=>put("done."+p.id+"."+iso(d),JSON.stringify(dn));
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-opt]"),a=e.target.closest("[data-add]"),r=e.target.closest("[data-rm]");
+  if(!o&&!a&&!r)return;const p=cur();if(!p)return;const dn=done(p,view);
+  if(o){const[i,j]=o.dataset.opt.split(":").map(Number);dn["o"+i]=j;saveDn(p,view,dn);render()}
+  if(a){addOpen=+a.dataset.add;render();const f=document.getElementById("fi"+addOpen);if(f)f.focus()}
+  if(r){const[i,j]=r.dataset.rm.split(":").map(Number);const x=Array.isArray(dn["x"+i])?dn["x"+i]:[];x.splice(j,1);dn["x"+i]=x;saveDn(p,view,dn);render()}
+});
+document.addEventListener("submit",e=>{
+  const f=e.target;if(!f.classList||!f.classList.contains("addf"))return;e.preventDefault();
+  const i=+f.dataset.form,name=f.food.value,q=Math.max(.25,+f.q.value||1),kc=f.k.value===""?null:+f.k.value,key=findFood(name),err=f.querySelector(".ferr2");
+  let ent;
+  if(key&&kc===null)ent={t:fmt(key,q),k:F[key].k,p:F[key].p,q};
+  else if(name.trim()&&kc!==null&&kc>=0)ent={t:frac(q)+" × "+name.trim().slice(0,40),k:kc,p:0,q};
+  else{err.textContent=name.trim()?"That food isn't in the list. Enter its kcal per serving, or pick from the suggestions.":"Type a food name.";return}
+  ent.t=ent.t.charAt(0).toUpperCase()+ent.t.slice(1);
+  const p=cur(),dn=done(p,view),x=Array.isArray(dn["x"+i])?dn["x"+i]:[];x.push(ent);dn["x"+i]=x;saveDn(p,view,dn);addOpen=-1;render();
+});
 function chips(box,list,sel){$(box).innerHTML=list.map(([v,t])=>`<label class="chip"><input type="checkbox" value="${v}"${sel.includes(v)?" checked":""}><span>${esc(t)}</span></label>`).join("")}
 const val=box=>[...$(box).querySelectorAll("input:checked")].map(i=>i.value);
 function openForm(p){
@@ -600,7 +723,7 @@ $("who").onchange=e=>{act=e.target.value;render()};
 $("editP").onclick=()=>openForm(cur());
 $("addP").onclick=()=>openForm(null);
 document.addEventListener("change",e=>{if(e.target.classList.contains("chk")){const p=cur(),dn=done(p,view);dn[e.target.id]=e.target.checked;put("done."+p.id+"."+iso(view),JSON.stringify(dn));render()}});
-const shift=n=>{view=new Date(view);view.setDate(view.getDate()+n);render()};
+const shift=n=>{addOpen=-1;view=new Date(view);view.setDate(view.getDate()+n);render()};
 $("prev").onclick=()=>shift(-1);$("next").onclick=()=>shift(1);
 $("tToday").onclick=()=>{view=new Date(today);render()};
 const goT=()=>{view=new Date(today);view.setDate(view.getDate()+1);render()};
