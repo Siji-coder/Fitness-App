@@ -164,7 +164,7 @@ button{cursor:pointer}
     </div>
     <div class="card fsec"><h2><i>4</i>Health</h2>
       <p class="ml" style="margin:6px 0 0">Tick any that apply. The plan swaps exercises and adjusts meals to suit.</p>
-      <div class="fg"><div class="f wide"><div class="chips" id="c_hc"></div></div></div>
+      <div class="fg"><div class="f wide"><div class="chips" id="c_hc"></div></div><div class="f wide" id="gapBox" hidden><label for="f_gap">Belly gap right now (check lying on your back, head lifted)</label><select id="f_gap"><option value="1">Wide: 3 or more fingers, or not sure</option><option value="2">Medium: about 2 fingers</option><option value="3">Narrow: 1 finger or less, no doming</option></select></div></div>
     </div>
     <p class="err" id="ferr" role="alert"></p>
     <div class="acts"><button class="btn" type="submit">Save and show my plan</button><button class="btn ghost" type="button" id="cancelF">Cancel</button><button class="btn ghost" type="button" id="delP" hidden>Delete this profile</button></div>
@@ -384,8 +384,19 @@ hip:{n:"Hip flexor stretch",r:["30 sec per side"],c:"Kneel on one knee and gentl
 ham:{n:"Hamstring stretch",r:["30 sec per side"],c:"Lie on your back and raise a straight leg, holding it with a towel."},
 chestop:{n:"Chest opener",r:["30 sec"],c:"Clasp your hands behind you and lift your chest."},
 child:{n:"Child's pose",r:["1 min"],c:"Sit back on your heels, arms forward, breathe slowly."},
-gap:{n:"Belly gap self-check",r:["1 min"],c:"Lie on your back, lift your head slightly and feel the gap above your navel. Note how many fingers wide it is."},
-measure:{n:"Progress check",r:["2 min"],c:"Note your weight and waist measurement every 15 days, not daily."}
+gap:{n:"Belly gap self-check",r:["1 min"],c:"Lie on your back, lift your head slightly and feel the gap above your navel. Count how many fingers wide it is, then update it in Profile so your core rehab moves to the right stage."},
+measure:{n:"Progress check",r:["2 min"],c:"Note your weight and waist measurement every 15 days, not daily."},
+toeTap:{n:"Toe taps",r:["8 per side","10 per side","12 per side"],c:"Lie on your back, knees bent at 90 degrees. Slowly lower one foot to tap the floor, keeping your lower back still."},
+supMarch:{n:"Lying knee march",r:["8 per side","10 per side","12 per side"],c:"Lie on your back with knees bent. Breathe out and lift one foot a few centimetres, then lower. Keep your belly drawn in."},
+wallPlank:{n:"Wall plank",r:["20 sec","30 sec","40 sec"],c:"Forearms on a wall, step your feet back so your body is a straight slanted line. Breathe steadily."},
+incPlank:{n:"Incline plank",r:["20 sec","30 sec","40 sec"],c:"Hands on a sturdy table or bed edge, body in a straight line. Stop if your belly domes."},
+sideKnee:{n:"Side plank on knees",r:["15 sec per side","20 sec per side","30 sec per side"],c:"Lie on your side, elbow under shoulder, knees bent. Lift your hips into a line from knees to head.",x:["bp","preg"]},
+pallof:{n:"Band Pallof press",r:["8 per side","10 per side","12 per side"],c:"Band anchored at chest height to your side. Press your hands straight out and resist the pull for 2 seconds.",e:"band"},
+hollow:{n:"Hollow hold",r:["15 sec","20 sec","30 sec"],c:"Lie on your back, lift your shoulders and straight legs slightly, lower back pressed down. Bend your knees to make it easier.",x:["dr","back","bp","preg"],m:2},
+sideLift:{n:"Side plank with leg lift",r:["6 per side","8 per side","10 per side"],c:"Hold a side plank and slowly lift your top leg, then lower.",x:["dr","bp","preg"],m:2},
+ptap:{n:"Plank shoulder taps",r:["8 per side","10 per side","12 per side"],c:"In a high plank, tap the opposite shoulder without letting your hips sway. Knees down if needed.",x:["dr","bp","preg"],m:1},
+climber:{n:"Slow mountain climbers",r:["20 sec","30 sec","40 sec"],c:"In a high plank, drive one knee towards your chest at a time, slowly and with control.",x:["dr","bp","preg","knee","back"],m:2},
+superman:{n:"Superman hold",r:["15 sec","20 sec","30 sec"],c:"Lie face down and lift your arms and legs a little off the floor. Look at the floor to keep your neck long.",x:["back","preg"],m:1}
 };
 const T={
 lowA:{t:"Lower body A",k:"Lower",s:[["squat","sit"],["lunge","march","sbridge"],["side"],["wall","clam"],["calf"]]},
@@ -451,9 +462,17 @@ proneY:[PRONE,mod(PRONE,{H:[84,81],E:[88,80],W:[97,74],E2:[88,80],W2:[97,74]})],
 hip:[mod(S0,{H:[48,38],N:[48,46],E:[42,58],W:[48,64],E2:[42,58],W2:[48,64],P:[48,70],K:[62,72],F:[64,90],K2:[42,90],F2:[28,90]}),mod(S0,{H:[53,39],N:[53,47],E:[47,59],W:[53,65],E2:[47,59],W2:[53,65],P:[53,72],K:[62,72],F:[64,90],K2:[42,90],F2:[28,90]})],
 ham:[mod(LYB,{E:[32,74],W:[40,66],E2:[32,74],W2:[40,66],K2:[60,70],F2:[68,56]}),mod(LYB,{E:[32,72],W:[42,62],E2:[32,72],W2:[42,62],K2:[52,68],F2:[54,52]})],
 chest:[mod(S0,{E:[44,44],W:[40,56],E2:[44,44],W2:[40,56]}),mod(S0,{H:[51,21],E:[42,44],W:[33,51],E2:[42,44],W2:[33,51]})],
-stand:[S0]};
-const MAP={sit:"squat",sumo:"squat",goblet:"squat",step:"lunge",ewalk:"walk",brow:"row",dpress:"fpress",dfly:"fpress",bpress:"cpress",bfly:"cfly",boh:"press",doh:"press",dcurl:"curl",bcurl:"curl",chestop:"chest",measure:"stand"};
-const PROP={pwall:'<line x1="80" y1="10" x2="80" y2="90"/>',pinc:'<line x1="64" y1="72" x2="94" y2="72"/><line x1="90" y1="72" x2="90" y2="90"/><line x1="66" y1="72" x2="66" y2="90"/>',wall:'<line x1="28" y1="10" x2="28" y2="90"/>',drow:'<line x1="62" y1="74" x2="84" y2="74"/><line x1="80" y1="74" x2="80" y2="90"/><line x1="66" y1="74" x2="66" y2="90"/>',towel:'<line x1="60" y1="10" x2="60" y2="90"/>',row:'<line x1="92" y1="30" x2="92" y2="90"/>',sit:'<line x1="30" y1="68" x2="44" y2="68"/><line x1="32" y1="68" x2="32" y2="90"/><line x1="30" y1="68" x2="30" y2="44"/>',step:'<polyline points="56,90 56,80 90,80"/>'};
+stand:[S0],
+supMarch:[LYB,mod(LYB,{K2:[56,66],F2:[66,70]})],
+hollow:[[18,78,25,82,14,76,4,72,14,76,4,72,50,86,66,80,82,74,66,80,82,74]],
+sideLift:[[80,64,72,70,72,88,84,88,56,66,48,72,48,78,31,83,14,88,31,83,14,88],[80,64,72,70,72,88,84,88,56,66,48,72,48,78,31,83,14,88,30,74,12,72]],
+sideKnee:[[80,64,72,70,72,88,84,88,56,66,48,72,48,78,38,88,24,88,38,88,24,88]],
+ptap:[[78,60,70,64,70,76,70,88,70,76,70,88,46,72,28,80,12,88,28,80,12,88],[78,60,70,64,70,76,70,88,72,68,70,62,46,72,28,80,12,88,28,80,12,88]],
+climber:[[78,60,70,64,70,76,70,88,70,76,70,88,46,72,28,80,12,88,28,80,12,88],[78,60,70,64,70,76,70,88,70,76,70,88,46,72,28,80,12,88,56,80,50,88]],
+superman:[PRONE,mod(PRONE,{H:[84,81],E:[88,80],W:[97,74],E2:[88,80],W2:[97,74],K:[32,82],F:[14,78],K2:[32,82],F2:[14,78]})]};
+AN.wallPlank=[AN.pwall[0]];AN.incPlank=[AN.pinc[0]];
+const MAP={toeTap:"mdb",pallof:"cpress",sit:"squat",sumo:"squat",goblet:"squat",step:"lunge",ewalk:"walk",brow:"row",dpress:"fpress",dfly:"fpress",bpress:"cpress",bfly:"cfly",boh:"press",doh:"press",dcurl:"curl",bcurl:"curl",chestop:"chest",measure:"stand"};
+const PROP={wallPlank:'<line x1="80" y1="10" x2="80" y2="90"/>',incPlank:'<line x1="64" y1="72" x2="94" y2="72"/><line x1="90" y1="72" x2="90" y2="90"/><line x1="66" y1="72" x2="66" y2="90"/>',pwall:'<line x1="80" y1="10" x2="80" y2="90"/>',pinc:'<line x1="64" y1="72" x2="94" y2="72"/><line x1="90" y1="72" x2="90" y2="90"/><line x1="66" y1="72" x2="66" y2="90"/>',wall:'<line x1="28" y1="10" x2="28" y2="90"/>',drow:'<line x1="62" y1="74" x2="84" y2="74"/><line x1="80" y1="74" x2="80" y2="90"/><line x1="66" y1="74" x2="66" y2="90"/>',towel:'<line x1="60" y1="10" x2="60" y2="90"/>',row:'<line x1="92" y1="30" x2="92" y2="90"/>',sit:'<line x1="30" y1="68" x2="44" y2="68"/><line x1="32" y1="68" x2="32" y2="90"/><line x1="30" y1="68" x2="30" y2="44"/>',step:'<polyline points="56,90 56,80 90,80"/>'};
 const RM=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
 function fig(id){
   const k=AN[id]?id:MAP[id]||"stand",ps=AN[k],a=ps[0],b=ps[1]||ps[0],mv=ps.length>1&&!RM;
@@ -490,8 +509,8 @@ function numbers(p){
   const cat=bmi<18.5?"below healthy range":bmi<25?"healthy range":bmi<30?"above healthy range":"well above healthy range";
   return{bmi,cat,kcal,pg,water,tier,msg};
 }
-function pick(p,slot,used){
-  const lvl=Math.min(+p.lvl,p.age>=60?1:2),eq=p.eq,av=[...p.hc];if(p.age>=60)av.push("old");if(av.includes("bf"))av.push("dr");
+function pick(p,slot,used,skip){
+  const lvl=Math.min(+p.lvl,p.age>=60?1:2),eq=p.eq;let av=[...p.hc];if(p.age>=60)av.push("old");if(av.includes("bf"))av.push("dr");if(skip)av=av.filter(t=>!skip.includes(t));
   for(const id of slot){const e=L[id];if(!e||used.has(id))continue;if(e.x&&e.x.some(t=>av.includes(t)))continue;if(e.e&&!eq.includes(e.e))continue;if(e.m&&lvl<e.m)continue;used.add(id);return id}
   return null;
 }
@@ -505,9 +524,30 @@ function plan(p,d){
     blocks.push({n:"Gentle movement",r:null,x:["ewalk","breath","catcow"]});
     return{c,mi,title:"Gentle day",blocks,N,note:"During pregnancy, follow the exercise plan your doctor approves. Avoid lying flat on your back after the first trimester."};
   }
-  const core=has("dr")||has("bf")?["breath","heel","bridge","bird","mdb"]:has("back")?["breath","bird","mdb","bridge","catcow"]:["bird","deadbug","plank","splank","bridge"];
-  const coreList=core.filter(id=>pick(p,[id],used));
-  blocks.push({n:has("dr")||has("bf")?"Core rehab (every day)":"Core (every day)",r:null,x:coreList.slice(0,p.time==15?3:5)});
+  const light=t.fixed||key==="travel",sIdx=CYCLE.slice(0,c).filter(k=>!T[k].fixed).length,th=light?3:sIdx%3;
+  const rehab=has("dr")||has("bf");
+  let cname,clist,skip=null;
+  if(rehab){
+    const st=Math.min(3,Math.max(1,+p.gap||1));skip=st===3?["dr"]:null;
+    const R={1:[["breath","heel","bridge","supMarch","clam"],["breath","supMarch","bridge","heel","side"]],
+             2:[["breath","toeTap","bird","march","wallPlank"],["breath","pallof","side","bird","toeTap"]],
+             3:[["breath","deadbug","incPlank","bird","sbridge"],["breath","pallof","sideKnee","sbridge","deadbug"]]};
+    clist=(light?[["breath","catcow","heel","supMarch","child"]]:R[st])[light?0:sIdx%2].map(id=>[id,"mdb","heel","bridge"]);
+    cname="Core rehab · stage "+st+" "+["","(reconnect)","(build)","(strengthen)"][st];
+  }else{
+    const TH=[
+      [[["mdb"],["deadbug"],["hollow","deadbug"]],[["plank","wallPlank"],["plank","wallPlank"],["ptap","plank","wallPlank"]],[["bird"],["bird"],["climber","bird"]],[["toeTap"],["pallof","toeTap"],["pallof","toeTap"]],[["bridge"],["march","bridge"],["sbridge","march"]]],
+      [[["clam"],["splank","sideKnee","clam"],["sideLift","splank","sideKnee"]],[["side"],["side"],["side","clam"]],[["pallof","bird"],["pallof","bird"],["pallof","bird"]],[["march","bridge"],["sbridge","march"],["sbridge","march"]],[["mdb"],["deadbug","mdb"],["hollow","deadbug"]]],
+      [[["bridge"],["march","bridge"],["sbridge","march"]],[["bird"],["bird"],["bird"]],[["pronY","catcow"],["superman","pronY","catcow"],["superman","pronY","catcow"]],[["clam"],["clam"],["side","clam"]],[["toeTap","mdb"],["deadbug","toeTap"],["climber","deadbug"]]],
+      [[["breath"]],[["catcow"]],[["bird"]],[["supMarch","mdb"]],[["child"]]]];
+    clist=TH[th].map(sl=>(sl[Math.min(lvl,sl.length-1)]||sl[0]).concat(["bird","mdb","bridge","catcow","clam"]));
+    cname="Core · "+["stability","side core and hips","glutes and back","breathing and mobility"][th];
+  }
+  let coreIds=[];for(const sl of clist){const id=pick(p,sl,used,skip);if(id)coreIds.push(id)}
+  const nCore=p.time==15?3:(p.goal==="gain"&&!rehab?4:5);coreIds=coreIds.slice(0,nCore);
+  let cr=light?1:p.goal==="tone"?(lvl>=1?3:2):p.goal==="lose"?(lvl>=1?2:1):p.goal==="gain"?1:(lvl>=1?2:1);
+  if(p.time==15)cr=1;if(p.time==45&&!light)cr=Math.min(3,cr+1);if(rehab)cr=Math.min(cr,2);
+  blocks.push({n:cname,r:cr>1?cr+" rounds":"1 round",x:coreIds});
   if(t.fixed){blocks.push({n:t.t,r:null,x:t.fixed.filter(id=>id!=="gap"||has("dr")||has("bf"))})}
   else{
     let ids=t.s.map(s=>pick(p,s,used)).filter(Boolean);
@@ -516,7 +556,7 @@ function plan(p,d){
     let rounds=[2,3,3][lvl]+(c>=7&&lvl<2?1:0)+(c>=7&&lvl==2?1:0);
     if(p.time==15)rounds=2;if(p.time==45)rounds+=lvl<1?0:1;if(key==="travel")rounds=2;rounds=Math.min(rounds,4);
     blocks.push({n:t.t,r:rounds+" rounds",x:ids});
-    if(p.goal==="lose"&&p.time>=30&&key!=="travel")blocks.push({n:"Finisher",r:null,x:["ewalk"]});
+    if(p.goal==="lose"&&p.time>=30&&key!=="travel"){const fz=pick(p,["jack","sjack"],used);blocks.push({n:"Fat-burn finisher",r:"3 rounds",x:[fz,"ewalk"].filter(Boolean)})}
   }
   blocks.forEach(b=>b.x=b.x.map(id=>({id,n:L[id].n,r:reps(id),c:L[id].c})));
   return{c,mi,title:has("preg")?"Gentle day":t.t,blocks,N};
@@ -699,12 +739,14 @@ function openForm(p){
   editing=p;const old=get("start")||(()=>{try{return localStorage.getItem("fitplan.start")}catch(e){return null}})();
   const d=p||{name:"",age:"",sex:"f",h:"",w:"",act:1.375,goal:"tone",lvl:"0",time:30,diet:"non",cui:"kerala",start:old||iso(today),eq:[],focus:[],hc:[]};
   $("f_name").value=d.name;$("f_age").value=d.age;$("f_sex").value=d.sex;$("f_h").value=d.h;$("f_w").value=d.w;$("f_act").value=String(d.act);$("f_goal").value=d.goal;$("f_lvl").value=String(d.lvl);$("f_time").value=String(d.time);$("f_diet").value=d.diet;$("f_cui").value=d.cui;$("f_start").value=d.start;
-  chips("c_eq",EQ,d.eq);chips("c_focus",FOCUS,d.focus);chips("c_hc",HC,d.hc);sexHC();
+  chips("c_eq",EQ,d.eq);chips("c_focus",FOCUS,d.focus);chips("c_hc",HC,d.hc);$("f_gap").value=String(d.gap||1);sexHC();
   $("setupTitle").textContent=p?"Edit "+(p.name||"profile"):profs.length?"Add a person":"Build your plan";
   $("delP").hidden=!p;$("cancelF").hidden=!profs.length;$("ferr").textContent="";
   ["topbar","planView","extra","bnav"].forEach(i=>$(i).hidden=true);$("setup").hidden=false;try{window.scrollTo(0,0)}catch(e){};
 }
-function sexHC(){const m=$("f_sex").value==="m";$("c_hc").querySelectorAll("input").forEach(i=>{if(i.value==="preg"||i.value==="bf"){i.closest(".chip").hidden=m;if(m)i.checked=false}})}
+function sexHC(){const m=$("f_sex").value==="m";$("c_hc").querySelectorAll("input").forEach(i=>{if(i.value==="preg"||i.value==="bf"){i.closest(".chip").hidden=m;if(m)i.checked=false}});gapVis()}
+function gapVis(){const v=val("c_hc");$("gapBox").hidden=!(v.includes("dr")||v.includes("bf"))}
+$("c_hc").addEventListener("change",gapVis);
 $("f_sex").onchange=sexHC;
 $("pform").onsubmit=e=>{
   e.preventDefault();
@@ -712,7 +754,7 @@ $("pform").onsubmit=e=>{
   const bad=!age?"Please enter your age.":age<18?"This planner is for adults 18 and over. Teens do best with a plan from a doctor, coach or PE teacher.":age>85?"Please enter an age up to 85.":!(h>=120&&h<=220)?"Please enter height in centimetres (120–220).":!(w>=30&&w<=200)?"Please enter weight in kilograms (30–200).":"";
   if(bad){$("ferr").textContent=bad;return}
   const hc=val("c_hc");if(hc.includes("preg")&&hc.includes("bf")){$("ferr").textContent="Please tick either pregnant or breastfeeding, not both.";return}
-  const p={id:editing?editing.id:"p"+Date.now().toString(36),name:$("f_name").value.trim()||"Me",age,sex:$("f_sex").value,h,w,act:+$("f_act").value,goal:$("f_goal").value,lvl:$("f_lvl").value,time:+$("f_time").value,diet:$("f_diet").value,cui:$("f_cui").value,start:$("f_start").value||iso(today),eq:val("c_eq"),focus:val("c_focus"),hc};
+  const p={id:editing?editing.id:"p"+Date.now().toString(36),name:$("f_name").value.trim()||"Me",age,sex:$("f_sex").value,h,w,act:+$("f_act").value,goal:$("f_goal").value,lvl:$("f_lvl").value,time:+$("f_time").value,diet:$("f_diet").value,cui:$("f_cui").value,start:$("f_start").value||iso(today),eq:val("c_eq"),focus:val("c_focus"),hc,gap:+$("f_gap").value||1};
   if(editing)profs=profs.map(x=>x.id===p.id?p:x);else profs.push(p);
   act=p.id;saveP();view=new Date(today);render();try{window.scrollTo(0,0)}catch(e){};
 };
