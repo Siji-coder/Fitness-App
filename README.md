@@ -6,7 +6,11 @@ A personalised daily home workout and Indian meal planner that runs in your brow
 
 ## Features
 
-- **Personalised plan:** set your age, height, weight, activity level, goal, fitness level, time per day, diet and equipment.
+- **Quick setup:** an 8-step, about one-minute setup with big tap-to-choose cards: goal, body, activity, workout style, food, health and extras. Edit it any time from Profile.
+- **Goals:** lose fat, tone up, build lean muscle (whole body), gain healthy weight, or stay healthy. Each goal changes the workout split, sets, tempo, rest and meals.
+- **Lean Builder program:** a push, legs, pull and full-body split with 3–4 sets, a slow 3-1-1 tempo and 90-second rests, plus high-protein meals and a post-workout snack.
+- **Professional program view:** every exercise shows sets, reps, tempo, rest, coach notes and easier and harder versions. Switch between a card view and a printable-style program sheet.
+- **Program tab:** your program overview, who it's for, what you need, the full 15-day schedule, how to read the plan, how you'll progress, and a strength check every 15 days that tells you when to level up.
 - **Daily targets:** estimated calories, protein, water and BMI, with safe limits so calories never drop too low.
 - **15-day workout cycle:** lower body, upper body, full body, walking and rest days that repeat every 15 days, with more rounds in the second week.
 - **Smart core training:** core work rotates daily (stability, side core and hips, glutes and back, breathing and mobility), uses harder moves at higher fitness levels, and adjusts rounds to your goal.
