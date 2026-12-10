@@ -486,6 +486,14 @@ footer{color:var(--mute);font-size:13px;padding:18px max(4vw,16px) 0;max-width:1
 .fcb{display:inline-flex;align-items:center;gap:6px;min-height:34px;margin:8px 0 0 6px;padding:0 12px;border-radius:17px;font-size:13px;font-weight:700;color:var(--hi);background:var(--mint);border:0}
 .fcb svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .fcall{float:right;min-height:38px;margin-bottom:14px}
+.fc-adapt{font-size:14px;padding:10px 14px;border-radius:14px;background:rgba(127,211,162,.1);border:1px solid rgba(127,211,162,.3);color:#cdeedb;margin:0 0 14px}
+.fc-adapt:empty{display:none}
+.fc-adapt b{color:#7fd3a2}
+.fc-bar .hurt{background:rgba(217,74,50,.9);border-color:transparent}
+.fc-pain{margin:12px max(4vw,14px);padding:14px 16px;border-radius:16px;background:rgba(217,74,50,.14);border:1px solid rgba(255,107,85,.4);color:#ffe0d9;font-size:15px}
+.fc-pain b{color:#fff}
+.fc-pain .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fc-pain button{min-height:42px;padding:0 14px;border-radius:21px;border:0;font-weight:700;background:#fff;color:#7a1d10}
 </style>
 <div class="fc" id="fc" hidden role="dialog" aria-modal="true" aria-labelledby="fcTitle">
   <div class="fc-top"><h2 id="fcTitle">Form check</h2><button type="button" class="fc-x" id="fcClose" aria-label="Close form check">×</button></div>
@@ -496,15 +504,18 @@ footer{color:var(--mute);font-size:13px;padding:18px max(4vw,16px) 0;max-width:1
     <label for="fcMode">Exercise</label>
     <select id="fcMode"><option value="squat">Squat</option><option value="pushup">Push-up</option><option value="bridge">Glute bridge</option><option value="lunge">Lunge</option><option value="plank">Plank hold</option></select>
     <p class="fc-tip" id="fcTip"></p>
+    <div class="fc-adapt" id="fcAdapt"></div>
+    <label for="fcRange">Movement range</label>
+    <select id="fcRange"><option value="gentle">Gentle: smaller range, extra safe</option><option value="standard">Standard: set for your profile</option><option value="full">Full: deeper range (not with knee pain or 60+)</option></select>
     <ol><li>Prop your phone against something steady.</li><li>Stand or lie <b>side-on</b> to the camera, with your whole body in view.</li><li>Use good light and keep the space behind you clear.</li></ol>
     <p class="fc-priv">Private: the video is analysed on your phone and never uploaded or saved.</p>
     <button type="button" class="btn" id="fcStart" style="width:100%;background:#f2b33d;color:#2b1c00">Start camera</button>
   </div>
-  <div class="fc-status" id="fcStatus" role="status"></div>
+  <div class="fc-status" id="fcStatus" role="status"></div><div class="fc-pain" id="fcPain" hidden role="alert"></div>
   <div class="fc-live" id="fcLive" hidden>
     <div class="fc-stage" id="fcStage"><video id="fcVideo" playsinline muted autoplay></video><canvas id="fcCanvas"></canvas>
       <div class="fc-hud"><b id="fcCount">0</b><span id="fcGoal">reps</span><small id="fcGood"></small></div><div class="fc-rep" id="fcRep"></div><div class="fc-msg" id="fcMsg">Get into position</div></div>
-    <div class="fc-bar"><button type="button" class="go" id="fcDone" hidden>Mark exercise done</button><button type="button" id="fcReset">Reset count</button><button type="button" id="fcFlip">Switch camera</button><button type="button" id="fcVoice" aria-pressed="true">Voice on</button></div>
+    <div class="fc-bar"><button type="button" class="go" id="fcDone" hidden>Mark exercise done</button><button type="button" class="hurt" id="fcHurt">It hurts</button><button type="button" id="fcReset">Reset count</button><button type="button" id="fcFlip">Switch camera</button><button type="button" id="fcVoice" aria-pressed="true">Voice on</button></div>
   </div>
 </div>
 <nav class="bnav" id="bnav" hidden aria-label="Main">
@@ -1023,11 +1034,23 @@ document.addEventListener("submit",e=>{
 const FC_MAP={squat:"squat",sit:"squat",sumo:"squat",goblet:"squat",sqpress:"squat",pinc:"pushup",pwall:"pushup",pfloor:"pushup",pclose:"pushup",bridge:"bridge",sbridge:"bridge",march:"bridge",hipthrust:"bridge",lunge:"lunge",bss:"lunge",step:"lunge",plank:"plank",wallPlank:"plank",incPlank:"plank"};
 const FC_MODES={squat:"Squat",pushup:"Push-up",bridge:"Glute bridge",lunge:"Lunge",plank:"Plank hold"};
 const FC_TIPS={squat:"Stand side-on to the camera, 2 to 3 metres away, so your whole body shows from head to feet.",pushup:"Place the phone on the floor side-on to you, about 2 metres away, so your whole body is in view.",bridge:"Lie side-on to the camera with the phone on the floor, about 2 metres away.",lunge:"Stand side-on to the camera, 2 to 3 metres away, with your whole body in view.",plank:"Place the phone on the floor side-on to you, about 2 metres away."};
+function fcConfig(p,range){
+  const has=k=>p&&p.hc.includes(k),lvl=p?Math.min(+p.lvl,p.age>=60?1:2):0,old=p&&p.age>=60,c={sqGood:100,sqDown:120,lean:50,puGood:95,puDown:110,line:155,brTop:165,brArch:185,luGood:100,luDown:115,luLean:30,plLine:160,notes:[]};
+  if(lvl===0){c.sqGood=110;c.puGood=105;c.luGood=110;c.notes.push("beginner range")}
+  if(old){c.sqGood=Math.max(c.sqGood,115);c.sqDown=130;c.puGood=Math.max(c.puGood,110);c.luGood=Math.max(c.luGood,115);c.luDown=125;c.brTop=160;c.notes.push("60+ joint-friendly range")}
+  if(has("knee")){c.sqGood=Math.max(c.sqGood,125);c.sqDown=140;c.luGood=Math.max(c.luGood,125);c.luDown=140;c.knee=true;c.notes.push("knee-friendly depth, never forced lower")}
+  if(has("back")){c.lean=40;c.luLean=22;c.line=162;c.plLine=165;c.brTop=Math.min(c.brTop,158);c.brArch=176;c.back=true;c.notes.push("stricter back position, no arching")}
+  if(has("dr")||has("bf")){c.line=Math.max(c.line,160);c.plLine=Math.max(c.plLine,165);c.dr=true;c.notes.push("belly-gap safe: watch for doming")}
+  if(range==="gentle"){c.sqGood+=15;c.sqDown+=10;c.puGood+=15;c.puDown+=10;c.luGood+=15;c.luDown+=10;c.brTop-=8}
+  if(range==="full"&&!c.knee&&!old){c.sqGood-=10;c.puGood-=10;c.luGood-=10;c.brTop=Math.min(172,c.brTop+5)}
+  c.sqDown=Math.max(c.sqDown,c.sqGood+12);c.luDown=Math.max(c.luDown,c.luGood+10);c.puDown=Math.max(c.puDown,c.puGood+10);
+  return c;
+}
 const FC=(()=>{
   const ang=(a,b,c)=>{const v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]];const d=Math.hypot(...v1)*Math.hypot(...v2);if(!d)return 180;return Math.acos(Math.max(-1,Math.min(1,(v1[0]*v2[0]+v1[1]*v2[1])/d)))*180/Math.PI};
   const vert=(lo,hi)=>Math.abs(Math.atan2(hi[0]-lo[0],lo[1]-hi[1])*180/Math.PI);
   let S;
-  function reset(mode){S={mode,reps:0,good:0,phase:"rest",ext:null,hold:0,last:null,msg:"Get into position",bad:false,lastRep:"",ema:{}}}
+  function reset(mode,cfg){S={cfg:cfg||fcConfig(null),mode,reps:0,good:0,phase:"rest",ext:null,hold:0,last:null,msg:"Get into position",bad:false,lastRep:"",ema:{}}}
   const sm=(k,v)=>{const p=S.ema[k];S.ema[k]=p==null?v:p*.55+v*.45;return S.ema[k]};
   function side(lm){const l=[11,23,25,27].reduce((s,i)=>s+(lm[i].visibility||0),0),r=[12,24,26,28].reduce((s,i)=>s+(lm[i].visibility||0),0);return l>=r?{sh:11,el:13,wr:15,hip:23,kn:25,an:27,ft:31}:{sh:12,el:14,wr:16,hip:24,kn:26,an:28,ft:32}}
   function step(lm,w,h,now){
@@ -1040,31 +1063,31 @@ const FC=(()=>{
     let warn="",ok="";
     const dt=S.last?Math.min(.5,(now-S.last)/1000):0;S.last=now;
     if(S.mode==="squat"){
-      const k=sm("k",ang(hip,kn,an)),lean=vert(hip,sh);
-      if(S.phase!=="down"&&k<120){S.phase="down";S.ext=k}
-      if(S.phase==="down"){S.ext=Math.min(S.ext,k);if(lean>50)warn="Keep your chest up";if(k>160){S.reps++;const g=S.ext<=100;if(g)S.good++;S.lastRep=g?"Good depth!":"Go a little lower next time";S.phase="up"}}
+      const C=S.cfg,k=sm("k",ang(hip,kn,an)),lean=vert(hip,sh);
+      if(S.phase!=="down"&&k<C.sqDown){S.phase="down";S.ext=k}
+      if(S.phase==="down"){S.ext=Math.min(S.ext,k);if(lean>C.lean)warn="Keep your chest up";{const ft=P(sd.ft),dir=Math.sign(ft[0]-an[0])||1;if(C.knee&&(kn[0]-ft[0])*dir>w*.04)warn="Sit back so your knees stay over your feet"}if(k>160){S.reps++;const g=S.ext<=C.sqGood;if(g)S.good++;S.lastRep=g?"Good rep!":C.knee?"Good. Only go as low as feels pain-free":"Go a little lower if it feels comfortable";S.phase="up"}}
       else if(k>160)S.phase="up";
-      ok=S.phase==="down"?(k>100?"Lower… sit back":"Good depth, now stand up"):"Squat down";
+      ok=S.phase==="down"?(k>C.sqGood?(C.knee?"Lower only if pain-free":"Lower… sit back"):"Good depth, now stand up"):"Squat down";
     }else if(S.mode==="pushup"){
-      const e=sm("e",ang(sh,el,wr)),endPt=(lm[sd.an].visibility??1)>.5?an:kn,line=ang(sh,hip,endPt);
-      if(line<155)warn=hip[1]>(sh[1]+endPt[1])/2?"Lift your hips into a straight line":"Lower your hips into a straight line";
-      if(S.phase!=="down"&&e<110){S.phase="down";S.ext=e}
-      if(S.phase==="down"){S.ext=Math.min(S.ext,e);if(e>150){S.reps++;const g=S.ext<=95;if(g)S.good++;S.lastRep=g?"Good rep!":"Bend your elbows more next time";S.phase="up"}}
-      ok=S.phase==="down"?(e>95?"Lower your chest":"Now push up"):"Lower down slowly";
+      const C=S.cfg,e=sm("e",ang(sh,el,wr)),endPt=(lm[sd.an].visibility??1)>.5?an:kn,line=ang(sh,hip,endPt);
+      if(line<C.line)warn=hip[1]>(sh[1]+endPt[1])/2?"Lift your hips into a straight line":"Lower your hips into a straight line";
+      if(S.phase!=="down"&&e<C.puDown){S.phase="down";S.ext=e}
+      if(S.phase==="down"){S.ext=Math.min(S.ext,e);if(e>150){S.reps++;const g=S.ext<=C.puGood;if(g)S.good++;S.lastRep=g?"Good rep!":"Bend your elbows a little more next time";S.phase="up"}}
+      ok=S.phase==="down"?(e>C.puGood?"Lower your chest":"Now push up"):"Lower down slowly";
     }else if(S.mode==="bridge"){
-      const a=sm("h",ang(sh,hip,kn));
-      if(S.phase!=="top"&&a>150){S.phase="top";S.ext=a}
-      if(S.phase==="top"){S.ext=Math.max(S.ext,a);if(a<130){S.reps++;const g=S.ext>=165;if(g)S.good++;S.lastRep=g?"Great squeeze!":"Lift your hips a little higher";S.phase="down"}}
-      ok=S.phase==="top"?(a<165?"Squeeze and lift higher":"Hold, then lower"):"Lift your hips";
+      const C=S.cfg,a=sm("h",ang(sh,hip,kn)),arch=hip[1]<Math.min(sh[1],kn[1])-h*.03;
+      if(S.phase!=="top"&&a>C.brTop-15){S.phase="top";S.ext=a}
+      if(S.phase==="top"){S.ext=Math.max(S.ext,a);if((C.back||C.dr)&&arch)warn="Don't arch your back. Stop when your hips line up";if(a<C.brTop-35){S.reps++;const g=S.ext>=C.brTop;if(g)S.good++;S.lastRep=g?"Great squeeze!":"Lift your hips a little higher";S.phase="down"}}
+      ok=S.phase==="top"?(a<C.brTop?"Squeeze and lift higher":"Hold, then lower"):"Lift your hips";
     }else if(S.mode==="lunge"){
-      const kl=ang(P(23),P(25),P(27)),kr=ang(P(24),P(26),P(28)),k=sm("k",Math.min(kl,kr)),lean=vert(hip,sh);
-      if(lean>30)warn="Keep your body upright";
-      if(S.phase!=="down"&&k<115){S.phase="down";S.ext=k}
-      if(S.phase==="down"){S.ext=Math.min(S.ext,k);if(k>155){S.reps++;const g=S.ext<=100;if(g)S.good++;S.lastRep=g?"Good depth!":"Lower your back knee more next time";S.phase="up"}}
-      ok=S.phase==="down"?(k>100?"Lower down":"Good, now push up"):"Step and lower";
+      const C=S.cfg,kl=ang(P(23),P(25),P(27)),kr=ang(P(24),P(26),P(28)),k=sm("k",Math.min(kl,kr)),lean=vert(hip,sh);
+      if(lean>C.luLean)warn="Keep your body upright";
+      if(S.phase!=="down"&&k<C.luDown){S.phase="down";S.ext=k}
+      if(S.phase==="down"){S.ext=Math.min(S.ext,k);if(k>155){S.reps++;const g=S.ext<=C.luGood;if(g)S.good++;S.lastRep=g?"Good rep!":C.knee?"Good. Stay in your pain-free range":"Lower your back knee a little more if comfortable";S.phase="up"}}
+      ok=S.phase==="down"?(k>C.luGood?(C.knee?"Lower only if pain-free":"Lower down"):"Good, now push up"):"Step and lower";
     }else{
-      const endPt=(lm[sd.an].visibility??1)>.5?an:kn,line=ang(sh,hip,endPt);
-      if(line<160){warn=hip[1]>(sh[1]+endPt[1])/2?"Lift your hips":"Lower your hips";S.phase="off"}
+      const C=S.cfg,endPt=(lm[sd.an].visibility??1)>.5?an:kn,line=ang(sh,hip,endPt);
+      if(line<C.plLine){warn=hip[1]>(sh[1]+endPt[1])/2?"Lift your hips":"Lower your hips";S.phase="off"}
       else{S.phase="on";S.hold+=dt;ok="Great line, keep breathing"}
     }
     S.bad=!!warn;S.msg=warn||ok;
@@ -1077,7 +1100,7 @@ const FCU=(()=>{
   const MP="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21";
   const MODEL="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
   const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32]];
-  let lmk=null,stream=null,raf=0,facing="user",running=false,voice=true,target=0,tickId=null,mode="squat",lastSay="",lastSayT=0,lastReps=0,lastVidT=-1;
+  let cfg=null,curEx=null,range=(()=>{try{return localStorage.getItem("fp2.fcRange")||"standard"}catch(e){return "standard"}})(),lmk=null,stream=null,raf=0,facing="user",running=false,voice=true,target=0,tickId=null,mode="squat",lastSay="",lastSayT=0,lastReps=0,lastVidT=-1;
   const el=id=>document.getElementById(id);
   function say(t,force){if(!voice||!("speechSynthesis" in window))return;const n=performance.now();if(!force&&(t===lastSay&&n-lastSayT<4000||n-lastSayT<1800))return;lastSay=t;lastSayT=n;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.05;speechSynthesis.speak(u)}catch(e){}}
   function setStatus(t,kind){const s=el("fcStatus");s.textContent=t;s.className="fc-status"+(kind?" "+kind:"")}
@@ -1124,24 +1147,34 @@ const FCU=(()=>{
     try{
       if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("nocam");
       await loadModel();await startCam();
-      FC.reset(mode);lastReps=0;el("fcRep").textContent="";el("fcDone").dataset.said="";el("fcDone").hidden=true;hud({reps:0,good:0,hold:0,msg:"Get into position",bad:false,lastRep:""});setStatus("");running=true;say("Ready. "+FC_TIPS[mode].split(",")[0],true);loop();
+      mkCfg();FC.reset(mode,cfg);lastReps=0;el("fcRep").textContent="";el("fcDone").dataset.said="";el("fcDone").hidden=true;el("fcPain").hidden=true;hud({reps:0,good:0,hold:0,msg:"Get into position",bad:false,lastRep:""});setStatus("");running=true;say("Ready. "+FC_TIPS[mode].split(",")[0],true);loop();
     }catch(e){
       const n=String(e&&(e.name||e.message)||e);stopCam();
       setStatus(n.includes("NotAllowed")||n.includes("Permission")?"Camera permission was blocked. Allow camera access for this site in your browser settings, then try again.":n.includes("nocam")||n.includes("NotFound")?"No camera found on this device.":"The camera or pose model couldn't start here. Open the app from your own website link (for example your GitHub Pages address) in Chrome or Safari, and check your internet connection.","err");
     }
   }
-  function open(ex,id,tgt){
+  function mkCfg(){const p=typeof cur==="function"?cur():null;cfg=fcConfig(p,range);
+    const n=cfg.notes.slice();if(range!=="standard")n.push(range==="gentle"?"gentle range chosen":"full range chosen");
+    el("fcAdapt").innerHTML=n.length?"<b>Adapted for you:</b> "+esc(n.join(", "))+".":"<b>Your targets:</b> standard range for your level.";}
+  function hurt(){stopCam();try{speechSynthesis.cancel()}catch(e){}el("fcLive").hidden=true;
+    const eh=curEx&&EH[curEx]&&EH[curEx][0];const pn=el("fcPain");pn.hidden=false;
+    pn.innerHTML=`<b>Stop this exercise for today.</b> Pain is a signal, not something to push through.${eh?` Next time, try the easier version: <b>${esc(eh)}</b>.`:""} If the pain is sharp, or still there tomorrow, check with a doctor or physiotherapist.<div class="acts"><button type="button" id="fcGentle">Try again with gentle range</button><button type="button" id="fcPainClose">Close</button></div>`;
+    el("fcGentle").onclick=()=>{range="gentle";try{localStorage.setItem("fp2.fcRange",range)}catch(e){}el("fcRange").value=range;pn.hidden=true;start()};
+    el("fcPainClose").onclick=close;}
+  function open(ex,id,tgt){curEx=ex||null;
     mode=FC_MAP[ex]||FC_MAP[ex]||"squat";tickId=id||null;target=tgt||0;
     el("fcMode").value=mode;el("fcTip").textContent=FC_TIPS[mode];el("fcTitle").textContent=ex&&L[ex]?L[ex].n:FC_MODES[mode];
-    el("fcIntro").hidden=false;el("fcLive").hidden=true;setStatus("");el("fc").hidden=false;document.body.style.overflow="hidden";
+    el("fcRange").value=range;mkCfg();el("fcPain").hidden=true;el("fcIntro").hidden=false;el("fcLive").hidden=true;setStatus("");el("fc").hidden=false;document.body.style.overflow="hidden";
   }
   function close(){stopCam();try{speechSynthesis.cancel()}catch(e){}el("fc").hidden=true;document.body.style.overflow=""}
   function bind(){
     el("fcStart").onclick=start;el("fcClose").onclick=close;
-    el("fcMode").onchange=e=>{mode=e.target.value;el("fcTip").textContent=FC_TIPS[mode];el("fcTitle").textContent=FC_MODES[mode];target=0;tickId=null;FC.reset(mode);lastReps=0;el("fcRep").textContent=""};
+    el("fcHurt").onclick=hurt;
+    el("fcRange").onchange=e=>{range=e.target.value;try{localStorage.setItem("fp2.fcRange",range)}catch(err){}mkCfg();FC.reset(mode,cfg);lastReps=0};
+    el("fcMode").onchange=e=>{mode=e.target.value;curEx=null;el("fcTip").textContent=FC_TIPS[mode];el("fcTitle").textContent=FC_MODES[mode];target=0;tickId=null;FC.reset(mode,cfg);lastReps=0;el("fcRep").textContent=""};
     el("fcFlip").onclick=async()=>{facing=facing==="user"?"environment":"user";try{await startCam();running=true;loop()}catch(e){setStatus("Couldn't switch camera.","err")}};
     el("fcVoice").onclick=()=>{voice=!voice;el("fcVoice").setAttribute("aria-pressed",voice);el("fcVoice").textContent=voice?"Voice on":"Voice off"};
-    el("fcReset").onclick=()=>{FC.reset(mode);lastReps=0;el("fcRep").textContent="";el("fcDone").dataset.said="";el("fcDone").hidden=true};
+    el("fcReset").onclick=()=>{FC.reset(mode,cfg);lastReps=0;el("fcRep").textContent="";el("fcDone").dataset.said="";el("fcDone").hidden=true};
     el("fcDone").onclick=()=>{const c=tickId&&document.getElementById(tickId);if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event("change",{bubbles:true}))}close()};
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!el("fc").hidden)close()});
   }
