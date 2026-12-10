@@ -2,7 +2,7 @@
 
 A personalised daily home workout and Indian meal planner that runs in your browser. Enter your body details, goal and health conditions, and it builds a 15-day workout cycle and a daily meal plan made for you. No sign-up, no app install, and your data stays on your own phone.
 
-**Live app:** https://siji-coder.github.io/Fitness-Ap
+**Live app:** https://YOUR-USERNAME.github.io/daily-fit
 
 ## Features
 
@@ -16,6 +16,7 @@ A personalised daily home workout and Indian meal planner that runs in your brow
 - **Smart core training:** core work rotates daily (stability, side core and hips, glutes and back, breathing and mobility), uses harder moves at higher fitness levels, and adjusts rounds to your goal.
 - **Belly-gap rehab in 3 stages:** for diastasis recti or postpartum recovery, core work moves from reconnect to build to strengthen as you update your gap width.
 - **Health-aware exercise choices:** moves are swapped automatically for diastasis recti and postpartum recovery, knee pain, lower back pain, high blood pressure, pregnancy, breastfeeding and age 60+.
+- **Camera form check:** tap "Check form" on squats, push-ups, bridges, lunges and planks. The camera counts your reps, draws your skeleton, and gives live voice and on-screen corrections ("go lower", "keep your chest up", "lift your hips"). It ticks the exercise off when you reach your target. Pose detection runs on the device with Google MediaPipe, so video is never uploaded.
 - **Beginner-friendly demos:** each exercise has an animated figure showing the movement, simple form cues and a link to a video.
 - **Meal plans with options:** South Indian, North Indian or simple everyday menus for vegetarian, egg or non-vegetarian diets. Every meal shows a suggestion with exact quantities (for example "2 idli + 1 bowl sambar + 1 boiled egg"), its calories and protein, and several other options to choose from. Portions scale to your calorie target.
 - **Food log:** add what you actually ate from a list of 100+ common foods, or type your own food and its calories. The app totals the calories and protein you've eaten against your daily target.
@@ -41,6 +42,7 @@ There's no server, account or tracking. Profiles and progress are saved only in 
 
 - A single `index.html` file with plain HTML, CSS and JavaScript, and no frameworks or build step.
 - Exercise figures are hand-built animated SVG.
+- Form check uses MediaPipe Pose Landmarker (Tasks Vision) in the browser, with joint-angle rules for rep counting and form feedback.
 - Calorie estimates use the Mifflin–St Jeor equation.
 - Hosted free on GitHub Pages.
 
