@@ -2,8 +2,7 @@
 
 A personalised daily home workout and Indian meal planner that runs in your browser. Enter your body details, goal and health conditions, and it builds a 15-day workout cycle and a daily meal plan made for you. No sign-up, no app install, and your data stays on your own phone.
 
-**Live app:** https://YOUR-USERNAME.github.io/daily-fit
-
+**Live app:** https://siji-coder.github.io/Fitness-App/
 ## Features
 
 - **Quick setup:** an 8-step, about one-minute setup with big tap-to-choose cards: goal, body, activity, workout style, food, health and extras. Edit it any time from Profile.
