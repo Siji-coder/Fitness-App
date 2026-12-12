@@ -27,10 +27,21 @@ A personalised daily home workout and Indian meal planner that runs in your brow
 - **Travel mode:** a 15-minute hotel-room workout and tips for eating out.
 - **Craving rescue:** healthier sweet and salty swaps, adjusted for diabetes and high blood pressure.
 - **Guided workout mode:** tap Start workout for a full-screen session, one exercise at a time, with a running workout clock and set timer. It includes automatic rest timers with countdown beeps, a tempo coach that counts "down, hold, up" for each rep, hold timers with "switch sides" cues, voice and vibration prompts, in-session weight logging and form check, and the screen stays awake. A live calorie counter runs during the session, and the summary screen shows estimated calories burned (based on MET values, your weight and active versus rest time), minutes, exercises, sets and kg lifted. Rest times are set by level and goal (for example 75, 60 and 45 sec for beginner, intermediate and advanced toning).
+- **Daily energy check-in:** tap Low, Okay or Great. Low turns the day into an Easy day (fewer exercises and sets, plus a cool-down stretch), and Great adds a bonus set. A "Short on time?" button starts a timed 5-minute workout that still counts.
+- **Kind habits:** a streak freeze forgives one missed day a week, a friendly "Welcome back" offers an easy restart after 3 or more days away, and you set a weekly goal (1–7 workouts) with progress dots.
+- **Grow your coconut palm:** earn points for workouts, meals ticked, hitting your water goal and checking in. Your palm grows through 9 stages, from coconut seed to sprout, young palm, flowering palm, palm with coconuts and coconut grove. A tap-to-fill water tracker sits in the meals card.
 - **Streaks and badges:** a day streak (scheduled rest days don't break it), best streak, workouts and guided minutes, plus 10 badges such as First workout, 7-day streak, Full cycle, Lifter and Form focused, with unlock pop-ups.
 - **Progress tracking:** tick off exercises and meals, and watch the daily ring and 15-day strip fill up.
 - **Family profiles:** keep separate plans for several people on one device.
 - **Works everywhere:** phone-first design that also works on desktop, with light and dark modes.
+
+## App layout
+
+- **Today:** a light overview with your palm and weekly goal, the energy check-in, today's workout card (Start, 5-minute option, progress) and a meals card (next meal with "I ate this", calories so far, water).
+- **Workout:** the full session, with cards or program sheet view, form check and guided mode.
+- **Meals:** the full meal timeline with options, food log and craving swaps.
+- **Program:** your program overview, schedule, strength check, lift progress and achievements.
+- **Profile:** edit your setup. Travel mode is a switch at the top of the screen.
 
 ## How to use
 
